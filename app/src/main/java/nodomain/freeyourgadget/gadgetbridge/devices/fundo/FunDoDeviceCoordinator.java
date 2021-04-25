@@ -23,7 +23,7 @@ public class FunDoDeviceCoordinator extends AbstractBLEDeviceCoordinator {
 
     @Override
     protected Pattern getSupportedDeviceName() {
-        return Pattern.compile("^M4S.*");
+        return Pattern.compile("^(M4S| smart watch).*");
     }
 
     @Override
