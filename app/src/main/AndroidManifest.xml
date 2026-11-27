@@ -950,11 +950,6 @@
             android:launchMode="singleTask" />
 
         <provider
-            android:name=".contentprovider.PebbleContentProvider"
-            android:authorities="@string/pebble_content_provider"
-            android:exported="true" />
-
-        <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.screenshot_provider"
             android:exported="false"

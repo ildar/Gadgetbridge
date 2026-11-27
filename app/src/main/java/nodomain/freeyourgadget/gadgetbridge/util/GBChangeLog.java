@@ -41,6 +41,7 @@ public class GBChangeLog extends ChangeLog {
 
     @Override
     protected SparseArray<ReleaseItem> getMasterChangeLog(boolean full) {
+/*
         if (GBApplication.isNightly()) {
             try {
                 return readChangeLogFromResource(R.xml.changelog_git, full);
@@ -49,6 +50,7 @@ public class GBChangeLog extends ChangeLog {
                 LOG.error("Failed to read git changelog for nightly", e);
             }
         }
+*/
 
         return super.getMasterChangeLog(full);
     }

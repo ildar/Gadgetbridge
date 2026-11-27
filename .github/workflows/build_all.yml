@@ -1,0 +1,36 @@
+name: Android build CI
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: liberica
+          java-version: 21
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+      - name: Build with Gradle
+        run: |
+          ./gradlew clean assembleMainNightly
+          ./gradlew assemble
+      - name: Find apks
+        run: find -name "*.apk"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apks
+          path: "*/build/outputs/apk/*/*/*.apk"
+          overwrite: true
